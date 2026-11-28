@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08afd0">
+  <meta name="description" content="Zes rondes, één bende. Het vrolijke Beverbende-scorebord voor jou en je vrienden. Werkt ook offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Beverbende">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Beverbende · Het scorebord</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="home-link" aria-label="Beverbende, startscherm"><img src="./assets/icon.svg" alt="" width="42" height="42"><span>BEVERBENDE<small>HET SCOREBORD</small></span></a>
+    <button class="icon-button" id="help-button" aria-label="App installeren en uitleg">?</button>
+  </header>
+  <main id="app"></main>
+  <footer class="footer"><span id="save-status" role="status">Jouw bende. Jouw scorebord.</span><span>Onofficieel scorebord · met plezier gemaakt</span></footer>
+  <dialog id="score-dialog" class="score-dialog" tabindex="-1" aria-labelledby="score-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="score-top"><div><p class="eyebrow" id="score-round"></p><h2 id="score-title"></h2></div><button class="icon-button" data-close="score-dialog" aria-label="Score-invoer sluiten">✕</button></div>
+    <div class="calculator-display"><span>PUNTEN</span><output id="score-value" aria-live="polite">0</output></div>
+    <div class="keypad" aria-label="Scoretoetsenbord">
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+      <button data-key="sign" aria-label="Wissel positief en negatief">+/−</button><button data-key="0">0</button><button data-key="back" aria-label="Laatste cijfer wissen">⌫</button>
+    </div>
+    <button class="button primary enter" id="score-enter">Volgende speler <span>↵</span></button>
+    <button class="text-button clear-score" id="clear-score">Vak leegmaken</button>
+  </dialog>
+  <dialog id="help-dialog" class="info-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title">Altijd bij de hand.</h2><button class="icon-button" data-close="help-dialog" aria-label="Uitleg sluiten">✕</button></div>
+    <p>Open deze app op je iPhone in <strong>Safari</strong>.</p>
+    <ol><li>Tik op de <strong>deelknop</strong>.</li><li>Kies <strong>Zet op beginscherm</strong>.</li><li>Tik op <strong>Voeg toe</strong>. Klaar!</li></ol>
+    <p id="offline-status">De app wordt klaargemaakt voor offlinegebruik.</p>
+    <div class="tip">Je spel wordt op dit toestel bewaard. Wissen van websitegegevens verwijdert ook je scores. Elke telefoon heeft zijn eigen scorebord.</div>
+    <p class="small">Zes rondes. De laagste totaalscore wint. Tik op een ingevulde score om die te verbeteren. Bij een gelijke score deel je de plaats.</p>
+  </dialog>
+  <dialog id="reset-dialog" class="info-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Een nieuwe bende?</h2><p>Je huidige scorebord wordt vervangen zodra je het nieuwe spel start.</p>
+    <div class="dialog-actions"><button class="button secondary" data-close="reset-dialog">Terug</button><button class="button primary" id="confirm-reset">Nieuw spel</button></div>
+  </dialog>
+  <noscript>Schakel JavaScript in om het scorebord te gebruiken.</noscript>
+</body>
+</html>

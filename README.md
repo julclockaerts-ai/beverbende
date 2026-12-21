@@ -1,25 +1,32 @@
 # Beverbende · Het scorebord
 
-Een Nederlandstalige iPhone-webapp voor 2–6 spelers en 6 rondes. Eigen beverillustraties, calculatorinvoer, lokale opslag, eindranking en gedeelde beste/slechtste individuele rondes. De laagste score wint. Geen accounts voor spelers, externe bibliotheken, analytics, betaalde API's of buildstap.
+[Spelen](https://beverbende.pages.dev/#spelen) · [Ranglijst en profielen](https://beverbende.pages.dev/#ranglijst)
 
-## Lokaal openen
+Nederlandstalige iPhone-webapp voor 2–6 spelers en 6 rondes. De laagste totaalscore wint. Open de link in Safari en kies **Deel → Zet op beginscherm → Voeg toe**. Na de eerste online start kun je ook offline spelen. Onder **?** zie je of de app daarvoor klaar is.
 
-Open deze map in VS Code. Voer in de terminal uit:
+## Spelen
 
-```sh
-npm start
-```
+1. Kies het aantal spelers. Tik op bestaande profielen of vul een unieke voornaam of bijnaam in van maximaal 24 tekens. `Amelie` en `Amélie` verwijzen naar hetzelfde profiel.
+2. Laat **Meetellen voor de ranglijst** aan voor een gedeeld spel. Schakel dit uit als alle namen en scores van dit potje op je eigen toestel moeten blijven.
+3. Tik op **Play** en houd de scores op één toestel bij. Tik op een vakje en bevestig met Enter. Het toetsenbord gaat door naar de volgende speler of ronde. Nul telt als score. Een leeg vakje telt nog niet mee.
+4. De oranje tussenstand wordt groen zodra alle scores ingevuld zijn. De uitslag toont de eindstand en de beste en slechtste individuele ronde. Via **Bekijk scorebord** kun je nog corrigeren. Een correctie vervangt dezelfde uitslag.
+5. **Nog een potje** start meteen met dezelfde spelers en dezelfde keuze voor de ranglijst. Via **Nieuw spel** kun je andere spelers kiezen. Zodra je begint, vervalt het vorige lokale scoreblad zonder bevestiging.
 
-Open http://127.0.0.1:4173. Node.js 20 of nieuwer is alleen nodig voor deze lokale preview en de tests. `npm install` is niet nodig. Open `index.html` niet rechtstreeks als bestand: ES-modules en de offlinefunctie vereisen HTTP of HTTPS.
+## Gedeelde ranglijst
 
-Alternatief zonder Node: `python3 -m http.server 4173 --directory public`.
+Iedereen met de link kan profielen en resultaten zien en toevoegen zonder account. Gebruik bijnamen als je je naam niet openbaar wilt delen. Er is geen controle van de identiteit van spelers. Houd elk potje op één toestel bij om dubbele uitslagen te vermijden.
 
-## GitHub en gratis Cloudflare Pages
+Met **+ Profiel** maak je vooraf een speler aan. Een nieuwe naam bij een gedeeld spel maakt ook een profiel aan. De ranglijst toont gespeelde spellen, gewonnen spellen, winpercentage en Elo. Tik op een speler of kies twee namen bij **Onderlinge stand**. Bij wedstrijden met meer spelers vergelijkt de app voor elk duo de twee totaalscores.
 
-1. Maak op https://github.com/new een repository `beverbende`, eventueel privé. Publiceer **alleen deze map**, niet de bovenliggende map met andere projecten.
-2. In VS Code: open deze map → Source Control → Initialize Repository → commit de bestanden → Publish Branch → kies je eigen GitHub-account en repository. Als je nog geen repository maakte, kun je vanuit VS Code rechtstreeks **Publish to GitHub** gebruiken.
-3. Open https://dash.cloudflare.com/ → **Workers & Pages** → **Create application** → **Pages** → verbind/importeer je GitHub-repository. Geef Cloudflare bij voorkeur alleen toegang tot deze repository.
-4. Gebruik deze instellingen:
+- Je begint met 1.000 Elo. Bij gelijke sterkte levert een overwinning 16 punten op. Bij winst tegen iemand die 200 punten hoger staat, krijg je ongeveer 24 punten. Bij verlies worden punten afgetrokken. Bij meer spelers wordt de verandering gemiddeld over de afzonderlijke tegenstanders.
+- Het winpercentage telt alleen ongedeelde eerste plaatsen als winst. Gelijke scores tellen voor Elo als een half punt per speler.
+- De acht eerdere partijen van Jul en Amélie zijn als één periode verwerkt, met 3 overwinningen voor Jul en 5 voor Amélie. De volgorde en individuele scores zijn onbekend. Hun eerste Elo-standen zijn 968 en 1.032.
+
+## Hosting
+
+De HTML, CSS, JavaScript en illustraties staan in `public/`. De Pages Function in `functions/api/league.js` leest en schrijft de gedeelde gegevens via Cloudflare D1. De openbare API geeft profielnamen en gespeelde wedstrijden met eindscores terug. De individuele ronden blijven alleen op het toestel beschikbaar. De app stuurt bij het delen de scores naar de functie om de totalen te berekenen. De database bewaart de totalen, spelcodes en versienummers voor correcties.
+
+Het bestaande Pages-project publiceert na een push naar `main`. Voor een eigen installatie koppel je de GitHub-repository aan Cloudflare Pages.
 
 | Instelling | Waarde |
 | --- | --- |
@@ -28,53 +35,27 @@ Alternatief zonder Node: `python3 -m http.server 4173 --directory public`.
 | Build command | leeg laten |
 | Build output directory | public |
 | Root directory | leeg, als deze map de repositoryroot is |
-| Environment variables | geen |
+| D1-binding | `DB` gekoppeld aan `beverbende-scores` |
 
-5. Kies **Save and Deploy**. Je krijgt een gratis HTTPS-adres op `pages.dev`. Een domeinnaam kopen is niet nodig.
-6. Open die link op je iPhone in Safari. Deelknop → **Zet op beginscherm** → **Voeg toe**. Wacht bij de eerste keer openen tot de uitleg achter `?` meldt dat offlinegebruik klaar is.
-7. Deel de link met vrienden. Elk toestel houdt een eigen spel bij. Live synchronisatie tussen toestellen is niet ingebouwd.
+Maak bij een nieuwe installatie een D1-database aan, koppel die onder **Settings → Bindings** aan de productieomgeving en publiceer opnieuw. De eerste aanvraag naar `/api/league` maakt de tabellen en de eerste twee profielen aan. Test lokale wijzigingen met een aparte database. Je hoeft geen sleutels in de browser of repository te zetten.
 
-Een private GitHub-repository maakt de gepubliceerde webapp niet privé: de app-URL is openbaar, maar namen en scores blijven in de browser van elke speler.
+[Pages met GitHub](https://developers.cloudflare.com/pages/get-started/git-integration/) · [D1 koppelen](https://developers.cloudflare.com/pages/functions/bindings/) · [Gratis limieten voor Pages Functions](https://developers.cloudflare.com/pages/functions/pricing/) · [D1-limieten](https://developers.cloudflare.com/d1/platform/pricing/)
 
-Cloudflare-instructies gecontroleerd op 28 november 2026:
-- https://developers.cloudflare.com/pages/get-started/git-integration/
-- https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
+## Offline en updates
 
-## Gebruik
+De app bewaart het actieve scoreblad en de laatste ranglijst in de browser. Gedeelde uitslagen zonder verbinding worden opnieuw verzonden bij terugkeer in de app met internet. Wissen van browsergegevens kan nog niet gedeelde uitslagen en het actieve scoreblad verwijderen. Wacht bij twijfel op **Ranglijst bijgewerkt**. De ranglijst ververst ook bij openen en elke 45 seconden zolang ze zichtbaar is.
 
-- Kies 2–6 spelers en geef iedereen een unieke naam (maximaal 24 tekens).
-- Play opent het scorebord. Tik op een leeg of ingevuld vakje.
-- Gebruik het cijferpaneel of een fysiek toetsenbord. Enter bevestigt en gaat door naar de volgende speler, daarna de volgende ronde. Nul is een echte score; leeg is niet gespeeld.
-- +/- laat negatieve scores toe. Invoer: gehele getallen van -9999 tot 9999. Vak leegmaken maakt een ingevulde score opnieuw leeg.
-- De sommen blijven oranje tot **alle** scores ingevuld zijn. Dan worden ze groen en verschijnt het resultatenscherm. Via Bekijk scorebord kun je nog corrigeren.
-- Gelijke totaalscores delen hun plaats; na twee eerste plaatsen volgt plaats 3. Alle gedeelde extreme rondes zijn zichtbaar via de uitklapbare lijst.
-- Namen en bevestigde scores worden automatisch op het toestel bewaard. Niet-bevestigde calculatorinvoer wordt niet bewaard. Een nieuw spel vraagt bevestiging voordat het vorige vervangen wordt.
+Verhoog bij wijzigingen aan de app `VERSION` in `public/sw.js`, commit en push. Sluit na het downloaden van de update alle oude appvensters en open de app opnieuw. De scores staan los van de offlinecache. Er is geen eigen server om te onderhouden. De gratis limieten en browserondersteuning kunnen veranderen.
 
-## Offline en onderhoud
+## Lokaal ontwikkelen en testen
 
-`sw.js` bewaart de volledige app lokaal. Na de eerste succesvolle online opening werkt de app offline. HTTPS is vereist buiten localhost. Wissen van browsergegevens, verwijderen van de app of opslagopruiming door iOS kan lokaal bewaarde gegevens verwijderen. Er is geen cloudback-up.
-
-Er zijn geen afhankelijkheden of servers om te updaten. Gratis hostingvoorwaarden en iOS kunnen later veranderen; permanent nul onderhoud kan niet gegarandeerd worden.
-
-Bij toekomstige codewijzigingen: verhoog `VERSION` in `public/sw.js`, commit en push. Cloudflare publiceert automatisch. Een nieuwe appversie wordt actief zodra alle oude appvensters gesloten zijn en de app opnieuw opent. Scores staan los van de cache en blijven behouden.
-
-## Verificatie
+Open de projectmap in VS Code en gebruik Node.js 22.13 of nieuwer. Er zijn geen externe pakketten nodig.
 
 ```sh
 npm test
+npm start
 ```
 
-Tests voor berekening, gelijke scores, lege versus nulscores, correcties, navigatie en de offline-cache. De app moet daarnaast eenmaal op een echte iPhone via HTTPS gecontroleerd worden, inclusief toevoegen aan het beginscherm en vliegtuigmodus.
+Open http://127.0.0.1:4173. De lokale server gebruikt `beverbende.local.sqlite` en dezelfde SQL als de Pages Function. Met `BEVER_DB=:memory: npm start` blijven testuitslagen alleen beschikbaar tot de server stopt. De lokale tests hebben geen invloed op de gepubliceerde ranglijst.
 
-## Bestanden
-
-- `public/`: alle bestanden die online gaan.
-- `public/model.js`: score- en rankinglogica.
-- `public/app.js`: schermen, invoer en lokale opslag.
-- `public/style.css`: responsive vormgeving.
-- `public/assets/`: zelfgemaakte SVG-illustraties en PNG-appiconen.
-- `public/sw.js`, `manifest.webmanifest`: PWA/offline.
-- `tests/`: tests met Node's ingebouwde test runner.
-- `ONTWERPBRIEF.md`: opgeslagen uitgangspunten voor vervolgwerk.
-
-Onofficieel scorebord. Niet verbonden aan de uitgever van het spel. De geüploade doosafbeelding diende uitsluitend als stijlreferentie; de app bevat eigen illustraties.
+Onofficieel scorebord met eigen illustraties, onafhankelijk van de uitgever van het spel.

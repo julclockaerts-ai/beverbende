@@ -1,0 +1,201 @@
+body { padding-top: env(safe-area-inset-top); }
+.topbar { max-width: 1032px; padding: 18px 26px 12px; }
+.tabs {
+  display: flex;
+  max-width: 440px;
+  margin: 0 auto 24px;
+  background: #dce8d7;
+  border: 2px solid var(--ink);
+  border-radius: 17px;
+  padding: 4px;
+  gap: 4px;
+}
+.tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  border-radius: 12px;
+  padding: 10px 0;
+  min-height: 44px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.tabs [aria-current="page"] { background: var(--yellow); border-color: var(--ink); }
+.tabs svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.footer { justify-content: center; flex-wrap: wrap; font-size: .85rem; text-align: center; }
+.footer span:empty { display: none; }
+.footer span:last-child { opacity: 1; }
+.setup-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.setup-card, .intro { min-width: 0; }
+.setup-card h2 { margin-bottom: 20px; }
+.setup-card .players { margin-bottom: 18px; }
+.setup-card .player-count { margin-bottom: 20px; }
+.setup-card .button { overflow-wrap: anywhere; }
+.setup-card .field-label { font-size: .94rem; }
+.setup-card .start-button { min-height: 54px; }
+.intro { padding-top: 56px; }
+.intro .logo-title { font-size: clamp(2.3rem, 5vw, 3.65rem); margin-bottom: 30px; }
+.intro .scene { flex: 0 auto; margin-top: auto; }
+#choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; max-height: 125px; overflow-y: auto; padding: 3px; }
+.quick-profile {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #becfb8;
+  background: #fff;
+  border-radius: 50px;
+  padding: 6px 12px 6px 6px;
+  gap: 7px;
+  font-weight: 700;
+  font-size: .94rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.quick-profile[aria-pressed=true] { border-color: var(--ink); background: #e2efce; }
+.quick-profile[aria-pressed=true] .portrait { background: var(--ink); color: var(--paper); }
+.share-choice { display: flex; align-items: center; gap: 9px; font-size: .96rem; font-weight: 750; cursor: pointer; min-height: 32px; }
+.share-choice input { width: 21px; height: 21px; margin: 0; accent-color: var(--ink); }
+#share-note { margin: 4px 0 18px; font-size: .84rem; color: #536457; }
+.portrait {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: .96rem;
+  font-weight: 850;
+  color: #183629;
+}
+.tone-0 { background: #a7e5ed; }
+.tone-1 { background: #ffc493; }
+.tone-2 { background: #efb6d2; }
+.tone-3 { background: #c5e397; }
+.tone-4 { background: #ffdb6f; }
+.tone-5 { background: #cdc4fb; }
+.league-page { max-width: 720px; margin: 0 auto; }
+.board-title { display: flex; justify-content: space-between; align-items: center; margin: 0 1px 18px; gap: 12px; }
+.board-title h1 { font-size: 2.1rem; letter-spacing: -.05em; }
+#profile-count { font-size: .94rem; color: #536457; }
+.leaderboard { overflow: hidden; margin-bottom: 24px; }
+.leaderboard :is(th,td) {
+  min-width: 0;
+  padding: 12px 4px;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: none;
+  position: static;
+  border-right: 0;
+  letter-spacing: normal;
+}
+.leaderboard th:first-child { width: 36%; text-align: left; padding-left: 14px; }
+.leaderboard thead th { height: 48px; background: #d8eee4; font-size: .86rem; font-weight: 800; }
+.leaderboard thead th:first-child { padding-left: 26px; }
+.leaderboard tbody tr:last-child > * { border-bottom: 0; }
+.leaderboard tbody .leader > * { background: #fff6c1; }
+.leaderboard td:last-child b { font-weight: 900; }
+.player-link {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  width: 100%;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 750;
+  text-align: left;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.player-link:hover span:last-child { text-decoration: underline; }
+.place { color: #536457; font-weight: 700; min-width: 16px; }
+#duel { text-align: center; padding: 24px 18px; background: #d8f3fc; }
+#duel h2 { font-size: 1.5rem; }
+.versus { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 14px; align-items: center; margin: 18px 0 12px; }
+.versus strong { font-size: clamp(1.7rem, 5vw, 2.6rem); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.045em; }
+.versus strong span { color: #4a8187; }
+.picker { min-width: 0; display: flex; align-items: center; flex-direction: column; gap: 8px; }
+.picker .portrait { width: 50px; height: 50px; border: 2px solid; font-size: 1.5rem; box-shadow: 2px 2px 0 var(--ink); }
+.picker select {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 750;
+  width: 100%;
+  max-width: 180px;
+  height: 44px;
+  padding: 0 6px;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+#duel p { font-size: .93rem; }
+#duel .baseline { font-size: .81rem; color: #365d5b; margin-top: 6px; }
+#duel ul { list-style: none; padding: 0; max-width: 420px; margin: 10px auto 0; }
+#duel li { display: flex; justify-content: space-between; border-top: 1px solid #a4cdd3; padding: 9px; gap: 6px; }
+#duel li b { max-width: 45%; overflow-wrap: anywhere; }
+#duel li span { font-size: .84rem; }
+#duel details { margin-top: 12px; }
+.rules { padding: 18px 5px 0; }
+.league-page summary { cursor: pointer; font-weight: 750; padding: 10px 0; }
+.rules p { margin: 10px 0; font-size: .95rem; }
+#refresh-board { display: block; margin: 10px auto 0; }
+#profile-form label { display: block; font-weight: 700; margin: 18px 0 8px; }
+#profile-name { width: 100%; padding: 14px; border: 1.5px solid var(--ink); border-radius: 12px; font-size: 1rem; }
+#profile-form .button { width: 100%; }
+#match-details { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: center; text-align: center; margin-top: 24px; overflow-wrap: anywhere; }
+#match-details strong { width: 100%; font-size: 1.25rem; }
+.results-actions { margin-top: 16px; }
+.game-card tfoot small { overflow-wrap: anywhere; }
+.results-banner img { pointer-events: none; }
+@media (max-width: 760px) {
+  .topbar { padding: 12px 18px; }
+  .tabs { margin: 0 16px 18px; max-width: none; }
+  .setup-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .intro { height: 124px; min-height: 0; padding: 20px 14px; }
+  .intro .logo-title { margin: 8px 0 14px; font-size: clamp(1.65rem, 7vw, 2.15rem); -webkit-text-stroke: 1px var(--ink); align-self: flex-start; }
+  .intro .intro-tagline { max-width: 50%; text-align: left; font-size: .84rem; z-index: 1; }
+  .intro .scene { width: 212px; height: 147px; right: -22px; bottom: -7px; position: absolute; margin: 0; }
+  .setup-card { min-height: 0; padding: 18px; }
+  .setup-card h2 { font-size: 1.45rem; margin-bottom: 14px; }
+  .board-title h1 { font-size: 1.85rem; }
+  .board-title .button { padding: 10px 14px; min-height: 44px; }
+  .leaderboard, #duel { border-radius: 18px; }
+  .leaderboard :is(th,td) { font-size: .87rem; padding: 7px 1px; }
+  .leaderboard th:first-child { width: 34%; padding-left: 7px; }
+  .leaderboard thead th:first-child { padding-left: 10px; }
+  .leaderboard thead th { font-size: .76rem; height: 44px; }
+  .leaderboard th:nth-child(4) { width: 19%; }
+  .leaderboard th:last-child { width: 15%; }
+  .leaderboard .portrait { width: 24px; height: 24px; font-size: .78rem; }
+  .player-link { gap: 4px; font-size: .88rem; }
+  .place { min-width: 11px; font-size: .77rem; }
+  #duel { padding: 20px 12px; }
+  .versus { gap: 8px; }
+  .picker select { padding: 0 3px; }
+  .page-heading .button { flex-shrink: 0; }
+  .results-banner { padding: 16px; min-height: 140px; }
+  .results-banner img { width: 135px; bottom: -8px; right: -20px; }
+  .results-banner h1 { font-size: 1.6rem; }
+  .results-banner>div { padding-right: 72px; }
+  .rank-row { padding: 9px 0; }
+  .ranking-card { padding: 14px 18px; }
+  .ranking-card .section-heading, .ranking-card h2 { margin-bottom: 0; }
+  .highlight { padding: 14px 18px; }
+  .highlight p { margin-top: 5px; }
+  .highlight-score { font-size: 1.75rem; }
+  .results-grid, .highlights { gap: 14px; }
+}
+@media (max-width: 375px) {
+  .leaderboard .portrait { display: none; }
+  .leaderboard thead th { font-size: .71rem; }
+  .leaderboard th:first-child { width: 30%; }
+  .intro .scene { width: 185px; height: 128px; }
+  .versus strong { font-size: 1.32rem; }
+  .picker select { font-size: .94rem; }
+}

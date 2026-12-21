@@ -22,7 +22,11 @@ De aangeleverde Beverbende-doos is de visuele referentie: luchtblauw, felgeel, o
 
 ## Implementatiekeuzes
 
-2–6 spelers. Laagste totaalscore wint. Gelijke scores delen hun plaats. Alle gedeelde beste/slechtste rondes blijven zichtbaar. Namen max. 24 tekens, uniek binnen het spel. Hele scores inclusief negatieve getallen. Geen realtime synchronisatie tussen telefoons. Eén huidig spel lokaal bewaren, met bevestiging bij vervangen. Geen geschiedenis of cloudback-up gevraagd.
+2–6 spelers. Laagste totaalscore wint. Gelijke scores delen hun plaats. Alle gedeelde beste/slechtste rondes blijven zichtbaar. Namen max. 24 tekens, uniek binnen het spel. Hele scores inclusief negatieve getallen. Eén huidig spel lokaal bewaren.
+
+## Profielen en ranglijst
+
+Twee pagina’s, **Spelen** en **Ranglijst**. Iedereen met de link kan profielen en resultaten toevoegen. Eén toestel houdt de rondes bij. Gedeelde eindscores tellen mee voor de onderlinge stand, het aantal spellen, overwinningen, winpercentage en Elo. Winnen van een sterkere speler levert meer op. De onderlinge beginstand is Jul 3 – 5 Amélie. **Nog een potje** start met één tik een nieuw spel met dezelfde spelers. Geen bevestigingsvenster bij het vervangen van een scoreblad.
 
 ## Communicatie
 

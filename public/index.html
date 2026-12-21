@@ -13,6 +13,7 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./league.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -20,8 +21,16 @@
     <a class="brand" href="#" id="home-link" aria-label="Beverbende, startscherm"><img src="./assets/icon.svg" alt="" width="42" height="42"><span>BEVERBENDE<small>HET SCOREBORD</small></span></a>
     <button class="icon-button" id="help-button" aria-label="App installeren en uitleg">?</button>
   </header>
+  <nav class="tabs" aria-label="Hoofdnavigatie">
+    <a id="play-tab" href="#spelen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2"/><path d="M4 6 2 7l3 15 11-1M11 8l5 3.5-5 3.5z"/></svg>Spelen
+    </a>
+    <a id="league-tab" href="#ranglijst">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 11-12 11-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></svg>Ranglijst
+    </a>
+  </nav>
   <main id="app"></main>
-  <footer class="footer"><span id="save-status" role="status">Jouw bende. Jouw scorebord.</span><span>Onofficieel scorebord · met plezier gemaakt</span></footer>
+  <footer class="footer"><span id="save-status" role="status"></span><span role="status" id="sync-status"></span></footer>
   <dialog id="score-dialog" class="score-dialog" tabindex="-1" aria-labelledby="score-title">
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="score-top"><div><p class="eyebrow" id="score-round"></p><h2 id="score-title"></h2></div><button class="icon-button" data-close="score-dialog" aria-label="Score-invoer sluiten">✕</button></div>
@@ -40,12 +49,21 @@
     <p>Open deze app op je iPhone in <strong>Safari</strong>.</p>
     <ol><li>Tik op de <strong>deelknop</strong>.</li><li>Kies <strong>Zet op beginscherm</strong>.</li><li>Tik op <strong>Voeg toe</strong>. Klaar!</li></ol>
     <p id="offline-status">De app wordt klaargemaakt voor offlinegebruik.</p>
-    <div class="tip">Je spel wordt op dit toestel bewaard. Wissen van websitegegevens verwijdert ook je scores. Elke telefoon heeft zijn eigen scorebord.</div>
+    <div class="tip">Houd elk spel op één toestel bij. Iedereen met de link kan profielen en uitslagen toevoegen en bekijken. Offline gespeelde potjes worden gedeeld zodra je de app weer met internet opent. Kies bij de start voor een lokaal spel om een potje voor jezelf te houden.</div>
     <p class="small">Zes rondes. De laagste totaalscore wint. Tik op een ingevulde score om die te verbeteren. Bij een gelijke score deel je de plaats.</p>
   </dialog>
-  <dialog id="reset-dialog" class="info-dialog" aria-labelledby="reset-title">
-    <h2 id="reset-title">Een nieuwe bende?</h2><p>Je huidige scorebord wordt vervangen zodra je het nieuwe spel start.</p>
-    <div class="dialog-actions"><button class="button secondary" data-close="reset-dialog">Terug</button><button class="button primary" id="confirm-reset">Nieuw spel</button></div>
+  <dialog id="profile-dialog" class="info-dialog" aria-labelledby="profile-title">
+    <form id="profile-form">
+      <div class="dialog-heading">
+        <h2 id="profile-title">Nieuw profiel</h2>
+        <button type="button" class="icon-button" data-close="profile-dialog" aria-label="Sluiten">✕</button>
+      </div>
+      <label for="profile-name">Naam van de speler</label>
+      <input id="profile-name" type="text" maxlength="24" autocomplete="off" required autofocus placeholder="Voornaam of bijnaam">
+      <p class="small">Iedereen met de link kan deze naam en de resultaten zien.</p>
+      <p id="profile-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="button primary">Profiel toevoegen</button>
+    </form>
   </dialog>
   <noscript>Schakel JavaScript in om het scorebord te gebruiken.</noscript>
 </body>
